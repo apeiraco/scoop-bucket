@@ -8,6 +8,7 @@ This history covers package additions, retirements, migrations and fixes. It omi
 
 - Added Argus for x64 and ARM64 with persistent settings and history.
 - Added LightC for x64 with portable configuration, data and WebView storage.
+- Added par2cmdline-turbo for x64 and ARM64, available as `par2`.
 - Added rustyfiles for x64 and ARM64 with portable settings preserved across updates.
 
 ## 2026-12-26

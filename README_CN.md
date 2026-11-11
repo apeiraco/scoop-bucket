@@ -38,6 +38,7 @@
 | **[ContextMenuManager](https://bluepointlilac.github.io/ContextMenuManager)** | Windows 右键菜单管理器                |
 | **[Dism++](https://github.com/Chuyu-Team/Dism-Multi-language)**               | 强大的 Windows 系统精简优化工具       |
 | **[LightC](https://github.com/Chunyu33/light-c)**                             | Windows 磁盘清理与存储空间分析工具 |
+| **[par2cmdline-turbo](https://github.com/animetosho/par2cmdline-turbo)**       | 创建 PAR2 恢复文件，校验并修复受损文件（命令行版） |
 | **[rustyfiles](https://github.com/gelenmedya/rustyfiles)**                    | 双栏文件管理器，支持多标签页和浏览压缩包内容 |
 | **[UEFIExtract](https://github.com/LongSoft/UEFITool)**                       | UEFI 固件镜像提取工具（命令行版）     |
 | **[UEFIFind](https://github.com/LongSoft/UEFITool)**                          | UEFI 固件镜像搜索工具（命令行版） |
