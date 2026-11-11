@@ -2,6 +2,14 @@
 
 This history covers package additions, retirements, migrations and fixes. It omits routine checks and version bumps.
 
+## 2027-01-01
+
+### Added
+
+- Added Argus for x64 and ARM64 with persistent settings and history.
+- Added LightC for x64 with portable configuration, data and WebView storage.
+- Added rustyfiles for x64 and ARM64 with portable settings preserved across updates.
+
 ## 2026-12-26
 
 ### Fixed

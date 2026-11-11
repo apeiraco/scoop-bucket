@@ -34,8 +34,11 @@ Curating practical tools that mainstream buckets overlook — developer utilitie
 
 | App                                                                           | Description                                         |
 | ----------------------------------------------------------------------------- | --------------------------------------------------- |
+| **[Argus](https://github.com/Ray-lea/Argus)**                                 | Windows task manager and performance monitor        |
 | **[ContextMenuManager](https://bluepointlilac.github.io/ContextMenuManager)** | Manage Windows right-click context menus            |
 | **[Dism++](https://github.com/Chuyu-Team/Dism-Multi-language)**               | Powerful Windows system optimization & cleanup tool |
+| **[LightC](https://github.com/Chunyu33/light-c)**                             | Disk cleanup and storage analysis for Windows       |
+| **[rustyfiles](https://github.com/gelenmedya/rustyfiles)**                    | Dual-pane file manager with tabs and archive browsing |
 | **[UEFIExtract](https://github.com/LongSoft/UEFITool)**                       | UEFI firmware image extractor (Command Line)        |
 | **[UEFIFind](https://github.com/LongSoft/UEFITool)**                          | UEFI firmware image finder (Command Line)           |
 | **[UEFITool](https://github.com/LongSoft/UEFITool)**                          | UEFI firmware image viewer and editor (New Engine)  |

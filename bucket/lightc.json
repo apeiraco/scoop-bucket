@@ -1,0 +1,40 @@
+{
+    "version": "2.20.3",
+    "description": "Windows disk cleanup, storage analysis and system maintenance tool.",
+    "homepage": "https://lightc.app/",
+    "license": {
+        "identifier": "Freeware",
+        "url": "https://github.com/Chunyu33/light-c/blob/main/LICENSE"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Chunyu33/light-c/releases/download/v2.20.3/LightC_portable_x64_v2.20.3.zip",
+            "hash": "fdb3556c801147fa7b75cc38cf3a3a5079db7a7d3f594afb92cdb218ad52fe87"
+        }
+    },
+    "shortcuts": [
+        [
+            "LightC.exe",
+            "LightC"
+        ]
+    ],
+    "persist": [
+        "config",
+        "data",
+        "webview"
+    ],
+    "checkver": {
+        "github": "https://github.com/Chunyu33/light-c"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Chunyu33/light-c/releases/download/v$version/LightC_portable_x64_v$version.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    },
+    "notes": "Requires Microsoft Edge WebView2 Runtime. Use is subject to the LightC Source Available License v1.0."
+}

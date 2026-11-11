@@ -1,0 +1,59 @@
+{
+    "version": "0.10.1",
+    "description": "Windows task manager for monitoring processes and system performance.",
+    "homepage": "https://argustask.com/",
+    "license": {
+        "identifier": "AGPL-3.0-or-later",
+        "url": "https://github.com/Ray-lea/Argus/blob/main/LICENSE"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.10.1/Argus_0.10.1_x64.exe#/argus.exe",
+            "hash": "812d1f60254ccd0c14a24a18b55605aa0f109dde2b6a08b99feb15e0d8238a54"
+        },
+        "arm64": {
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.10.1/Argus_0.10.1_arm64.exe#/argus.exe",
+            "hash": "b8ade7ec7317ece340038a92fa12fac32d272f2c6bbb7e1ed6c2bc832b884712"
+        }
+    },
+    "installer": {
+        "script": [
+            "$helperBucket = if ($bucket) { $bucket } else { 'apeiraco' }",
+            ". \"$bucketsdir\\$helperBucket\\bin\\persist-utils.ps1\"",
+            "Set-PersistLinks -PersistDir $persist_dir -LinkMap @{ 'roaming' = '$env:APPDATA\\dev.argus.taskmanager'; 'local' = '$env:LOCALAPPDATA\\dev.argus.taskmanager' }"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$helperBucket = if ($bucket) { $bucket } else { 'apeiraco' }",
+            ". \"$bucketsdir\\$helperBucket\\bin\\persist-utils.ps1\"",
+            "Remove-PersistLinks -PersistDir $persist_dir -LinkMap @{ 'roaming' = '$env:APPDATA\\dev.argus.taskmanager'; 'local' = '$env:LOCALAPPDATA\\dev.argus.taskmanager' }"
+        ]
+    },
+    "shortcuts": [
+        [
+            "argus.exe",
+            "Argus"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/Ray-lea/Argus"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_x64.exe#/argus.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_arm64.exe#/argus.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    },
+    "notes": [
+        "Exit Argus from the system tray before updating or uninstalling.",
+        "If enabled, update the privileged service in Settings > Permissions after upgrading. Remove the service and undo Task Manager replacement before uninstalling."
+    ]
+}

@@ -6,7 +6,7 @@
 
 <p class="badges">
   <a href="https://github.com/apeiraco/scoop-bucket/actions/workflows/excavator.yml"><img src="https://github.com/apeiraco/scoop-bucket/actions/workflows/excavator.yml/badge.svg" alt="Excavator"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Unlicense-blue" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Unlicense-blue" alt="许可证"></a>
 </p>
 
 <div class="github-only">
@@ -21,8 +21,9 @@
 
 | 软件                                                      | 描述                                                |
 | --------------------------------------------------------- | --------------------------------------------------- |
-| **[DevDuo](https://github.com/aitiotekt/DevDuo)**         | Desktop WebKit viewport simulator for testing iPhone Duo layouts          |
+| **[DevDuo](https://github.com/aitiotekt/DevDuo)**         | 桌面端 WebKit 视口模拟器，用于测试 iPhone Duo 页面布局 |
 | **[fresh](https://github.com/sinelaw/fresh)**             | 开箱即用的终端文本编辑器                            |
+| **[rebased](https://github.com/DetachHead/rebased)**      | 已停更的 JetBrains Git 客户端的开源复刻版 |
 | **[ut](https://github.com/ksdme/ut)**                     | 快速轻量的 CLI 工具集                               |
 | **[wsl-dashboard](https://github.com/owu/wsl-dashboard)** | 轻量原生图形界面，用于管理 WSL 发行版与实例（网络、USB 等） |
 | **[seaweedfs](https://github.com/seaweedfs/seaweedfs)**   | 高性能分布式存储系统                                |
@@ -33,10 +34,14 @@
 
 | 软件                                                                          | 描述                                  |
 | ----------------------------------------------------------------------------- | ------------------------------------- |
+| **[Argus](https://github.com/Ray-lea/Argus)**                                 | Windows 任务管理器与性能监控工具 |
 | **[ContextMenuManager](https://bluepointlilac.github.io/ContextMenuManager)** | Windows 右键菜单管理器                |
 | **[Dism++](https://github.com/Chuyu-Team/Dism-Multi-language)**               | 强大的 Windows 系统精简优化工具       |
+| **[LightC](https://github.com/Chunyu33/light-c)**                             | Windows 磁盘清理与存储空间分析工具 |
+| **[rustyfiles](https://github.com/gelenmedya/rustyfiles)**                    | 双栏文件管理器，支持多标签页和浏览压缩包内容 |
 | **[UEFIExtract](https://github.com/LongSoft/UEFITool)**                       | UEFI 固件镜像提取工具（命令行版）     |
-| **[UEFIFind](https://github.com/LongSoft/UEFITool)**                          | UEFI 固件镜像查看与编辑工具（新引擎） |
+| **[UEFIFind](https://github.com/LongSoft/UEFITool)**                          | UEFI 固件镜像搜索工具（命令行版） |
+| **[UEFITool](https://github.com/LongSoft/UEFITool)**                          | UEFI 固件镜像查看与编辑工具（新引擎） |
 
 ### 🎌 ACGN 工具
 
@@ -52,18 +57,24 @@
 | **[HikariFieldClient](https://store.hikarifield.co.jp/client)**            | HIKARI FIELD 商城游戏下载与游玩客户端                                |
 | **[Game-Cheats-Manager](https://github.com/dyang886/Game-Cheats-Manager)** | 游戏修改器下载管理器                                                 |
 | **[Game-Save-Manager](https://github.com/dyang886/Game-Save-Manager)**     | 游戏存档备份与恢复管理工具                                           |
-| **[Impulse](https://github.com/tweak-for-me/impulse)**                     | Standalone Windows client for Wand trainers and Cheat Engine tables               |
+| **[Impulse](https://github.com/tweak-for-me/impulse)**                     | 独立的 Windows 客户端，支持 Wand 修改器和 Cheat Engine 修改表 |
 | **[JHenTai](https://github.com/jiangtian616/JHenTai)**                     | E-Hentai / ExHentai 跨平台漫画阅读器                                 |
 | **[LinguaGacha](https://github.com/neavo/LinguaGacha)**                    | AI 驱动的次世代文本翻译器，支持小说、游戏、字幕内容翻译              |
 | **[LunaTranslator](https://github.com/HIllya51/LunaTranslator)**           | 强大的 Galgame 翻译工具，支持 Hook/OCR/剪贴板等多种翻译方式          |
 | **[moonlight-web](https://github.com/linckosz/moonlight-web)**              | 通过浏览器将游戏电脑串流到任意设备                                   |
 | **[MTool](https://mtool.app/)**                                            | 游戏翻译与修改工具，提供免费基础功能与付费高级功能                   |
 | **[Watt-Toolkit](https://github.com/BeyondDimension/SteamTools)**          | Steam++ 开源多功能工具箱                                             |
-| **[Wand-Enhancer](https://github.com/k1tbyte/Wand-Enhancer)**              | Discontinued. Required source files were removed upstream.                        |
+| **[Wand-Enhancer](https://github.com/k1tbyte/Wand-Enhancer)**              | 已停止维护，上游已移除构建所需的源码 |
 
-**Cheat Engine** — Install with `scoop install apeiraco/cheat-engine` to select this bucket. Setup uses Windows Sandbox (`wsb.exe`) first, then Sandboxie Plus if available. To install the fallback, run `winget install --id Sandboxie.Plus -e --source winget --silent --disable-interactivity`. Over SSH, Sandboxie needs an active console or RDP session for the same account. Cheat Engine may save settings in the Windows registry.
+**Cheat Engine**
 
-Install Impulse separately with `scoop install apeiraco/Impulse`. It does not replace existing Wand Enhancer installations.
+运行 `scoop install apeiraco/cheat-engine` 可从本仓库安装。安装时优先使用 Windows 沙盒（`wsb.exe`）。如果沙盒不可用或解包失败，安装脚本会尝试使用 Sandboxie Plus。
+
+如需安装 Sandboxie Plus，请运行 `winget install --id Sandboxie.Plus -e --source winget --silent --disable-interactivity`。通过 SSH 使用 Sandboxie Plus 时，同一账户须有处于活动状态的控制台或远程桌面（RDP）会话。Cheat Engine 可能会将设置保存到 Windows 注册表。
+
+**Impulse**
+
+运行 `scoop install apeiraco/Impulse` 可单独安装 Impulse。它不会替换已安装的 Wand Enhancer。
 
 **MoonlightWeb / WSL：** 镜像网络模式会预留一段可能与 TCP `48001` 和 UDP `48550–48573` 重叠的端口池，即便虚拟显示器已成功激活，信令仍会失败。可用 `wsl --exec cat /proc/sys/net/ipv4/ip_local_port_range` 检查。若要保留镜像模式，请先停止 WSL（含其容器），在 WSL 启动期间用 Windows 套接字占用 MoonlightWeb 所需端口，待其选中一段不重叠的端口池后再释放。请在登录时、启动 WSL/Rancher 之前运行这段端口预占。仅修改 Linux 的 `sysctl` 不会改变 Windows 侧的端口预留。参见 [微软的说明](https://github.com/microsoft/WSL/issues/12228)。
 
@@ -93,11 +104,13 @@ tscon.exe $sessionId /dest:console
 | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
 | **[cherry-studio](https://cherry-ai.com/)**                                          | 支持多种 LLM 供应商的桌面客户端                                        |
 | **[cockpit-tools](https://github.com/jlcodes99/cockpit-tools)**                      | 通用 AI IDE 账号管理工具，支持多账号切换、配额监控与多开实例管理        |
-| **[llama.cpp](https://github.com/ScoopInstaller/Versions)**                         | Deprecated locally; use the officially maintained Versions bucket variants |
+| **[llama.cpp](https://github.com/ScoopInstaller/Versions)**                         | 本仓库已停止更新，请改用 Scoop 官方 Versions 仓库中的对应版本 |
 | **[LMStudio](https://lmstudio.ai/)**                                                | 本地大语言模型发现、下载与运行工具                                     |
 | **[Sakura-Launcher-GUI](https://github.com/PiDanShouRouZhouXD/Sakura_Launcher_GUI)** | SakuraLLM 的图形化启动器                                               |
 
-**Deprecation notice:** All local `llama.cpp` manifests are frozen. Migrate to the matching `versions/llama.cpp-*` package maintained by [ScoopInstaller/Versions](https://github.com/ScoopInstaller/Versions). Replace `llama.cpp-hip-gfx1101` with `versions/llama.cpp-hip-radeon`.
+**弃用说明**
+
+本仓库的所有 `llama.cpp` 清单均已停止更新。请迁移到 [ScoopInstaller/Versions](https://github.com/ScoopInstaller/Versions) 维护的对应 `versions/llama.cpp-*` 软件包。原先使用 `llama.cpp-hip-gfx1101` 的用户请改用 `versions/llama.cpp-hip-radeon`。
 
 ---
 
@@ -152,7 +165,7 @@ scoop update *
 - 除非应用仅提供 32 位下载，否则必须声明 `architecture` 字段
 - `checkver` 必须使用显式对象语法（如 `"checkver": { "github": "https://github.com/owner/repo" }`）
 - `license` 应使用对象语法同时声明 `identifier` 和指向上游 LICENSE 文件的 `url`
-- 对于使用 `$env:APPDATA` / `$env:USERPROFILE` 存储用户数据的软件，优先使用 `bin/persist-utils.ps1` 将其 portable 化，并且 `LinkMap` 的 `Value` 必须使用单引号延迟求值
+- 对于使用 `$env:APPDATA` / `$env:USERPROFILE` 存储用户数据的软件，优先使用 `bin/persist-utils.ps1` 实现数据持久化。`LinkMap` 中的值必须用单引号包裹，以便在执行时求值
 
 ### `persist-utils` 精简用法
 
