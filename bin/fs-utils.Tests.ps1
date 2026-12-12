@@ -3,6 +3,22 @@ BeforeAll {
 }
 
 Describe 'Folder junction lifecycle' {
+    It 'restores the persisted log when the active log is locked' {
+        $target = Join-Path $TestDrive 'persist-locked'
+        $link = Join-Path $TestDrive 'active-locked'
+        New-Item -Path "$target\logs", "$link\logs" -ItemType Directory -Force | Out-Null
+        Set-Content -LiteralPath "$target\logs\moonlightweb.log" -Value 'previous'
+        Set-Content -LiteralPath "$link\logs\moonlightweb.log" -Value 'current'
+        $handle = [IO.File]::OpenRead("$link\logs\moonlightweb.log")
+        try {
+            { Set-FolderLink -JunctionDir $link -TargetDir $target } | Should -Throw
+        } finally {
+            $handle.Dispose()
+        }
+        Get-Content -LiteralPath "$target\logs\moonlightweb.log" | Should -Be 'previous'
+        Get-Content -LiteralPath "$link\logs\moonlightweb.log" | Should -Be 'current'
+    }
+
     It 'merges overlapping profiles and preserves both versions of a conflicting file' {
         $target = Join-Path $TestDrive 'persist-merge'
         $link = Join-Path $TestDrive 'active'

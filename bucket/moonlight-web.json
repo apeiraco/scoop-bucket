@@ -20,6 +20,8 @@
         "script": [
             "$helperBucket = if ($bucket) { $bucket } else { 'apeiraco' }",
             ". \"$bucketsdir\\$helperBucket\\bin\\persist-utils.ps1\"",
+            "# Silent setup starts the server before returning, locking logs and generating a new identity.",
+            "Set-PersistLinks -PersistDir $persist_dir -LinkMap @{ 'appdata' = '$env:APPDATA\\MoonlightWeb\\MoonlightWeb' }",
             "# The elevated helpers must run from the administrator-protected native installation.",
             "$nativeDir = Join-Path $env:ProgramFiles 'MoonlightWeb'",
             "$arguments = @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', \"/DIR=$nativeDir\", \"/LOG=$dir\\native-install.log\")",
@@ -35,7 +37,6 @@
             "    $env:USERDOMAIN = $previousDomain",
             "}",
             "if (!(Test-Path -LiteralPath \"$nativeDir\\MoonlightWeb.exe\")) { throw \"Native executable was not installed: $nativeDir\\MoonlightWeb.exe\" }",
-            "Set-PersistLinks -PersistDir $persist_dir -LinkMap @{ 'appdata' = '$env:APPDATA\\MoonlightWeb\\MoonlightWeb' }",
             "if (!(Test-Path -LiteralPath \"$dir\\native\")) { New-Item -Path \"$dir\\native\" -ItemType Junction -Target $nativeDir | Out-Null }",
             "# Launch the real Program Files path: upstream matches helper tasks against its process path.",
             "Set-Content -LiteralPath \"$dir\\MoonlightWeb.cmd\" -Value '@start \"\" \"%ProgramW6432%\\MoonlightWeb\\MoonlightWeb.exe\" %*' -Encoding Ascii"

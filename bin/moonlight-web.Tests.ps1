@@ -38,15 +38,19 @@ Describe 'MoonlightWeb native installation lifecycle' {
         Get-Content -LiteralPath "$dir\native\keep.txt" | Should -Be 'user data'
     }
 
-    It 'fails before creating a junction and restores USERDOMAIN when native setup fails' {
+    It 'links the profile before setup starts and restores USERDOMAIN on cancellation' {
         $dir = Join-Path $TestDrive 'failed-install'
         New-Item -Path $dir -ItemType Directory -Force | Out-Null
         $originalDomain = $env:USERDOMAIN
         $bucketsdir = $TestDrive
         $bucket = 'stub'
         New-Item -Path "$TestDrive\stub\bin" -ItemType Directory -Force | Out-Null
-        Set-Content -LiteralPath "$TestDrive\stub\bin\persist-utils.ps1" -Value "function Set-PersistLinks { throw 'Premature migration' }"
-        Mock Invoke-ExternalCommand { $false }
+        $persist_dir = Join-Path $TestDrive 'profile'
+        Set-Content -LiteralPath "$TestDrive\stub\bin\persist-utils.ps1" -Value 'function Set-PersistLinks { param($PersistDir, $LinkMap) New-Item -Path $PersistDir -ItemType Directory | Out-Null }'
+        Mock Invoke-ExternalCommand {
+            Test-Path -LiteralPath $persist_dir | Should -BeTrue
+            $false
+        }
 
         { & $installScript } | Should -Throw '*elevation prompt*'
 

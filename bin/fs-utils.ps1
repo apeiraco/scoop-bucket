@@ -22,9 +22,18 @@ Function Merge-FolderData {
                 # Keep the active profile at its original relative path and preserve the previous copy.
                 $backup = "$path.$([guid]::NewGuid()).bak"
                 Move-Item -LiteralPath $path -Destination $backup
+            }
+            try {
+                Move-Item -LiteralPath $item.FullName -Destination $path
+            } catch {
+                if ($existing -and !(Test-Path -LiteralPath $path)) {
+                    Move-Item -LiteralPath $backup -Destination $path
+                }
+                throw
+            }
+            if ($existing) {
                 Write-Warning "Previous persisted file saved as '$backup'."
             }
-            Move-Item -LiteralPath $item.FullName -Destination $path
         }
     }
     # Fail if anything was left behind or created during migration.
