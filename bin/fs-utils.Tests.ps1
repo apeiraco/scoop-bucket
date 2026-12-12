@@ -3,6 +3,38 @@ BeforeAll {
 }
 
 Describe 'Folder junction lifecycle' {
+    It 'merges overlapping profiles and preserves both versions of a conflicting file' {
+        $target = Join-Path $TestDrive 'persist-merge'
+        $link = Join-Path $TestDrive 'active'
+        New-Item -Path "$target\cert", "$link\cert" -ItemType Directory -Force | Out-Null
+        Set-Content -LiteralPath "$target\cert\key.pem" -Value 'old'
+        Set-Content -LiteralPath "$target\cert\keep.pem" -Value 'keep'
+        Set-Content -LiteralPath "$link\cert\key.pem" -Value 'active'
+        Set-Content -LiteralPath "$link\cert\[new].pem" -Value 'new'
+
+        Set-FolderLink -JunctionDir $link -TargetDir $target
+        Set-FolderLink -JunctionDir $link -TargetDir $target
+
+        (Get-Item -LiteralPath $link).Target | Should -Be $target
+        Get-Content -LiteralPath "$target\cert\key.pem" | Should -Be 'active'
+        Get-Content -Path "$target\cert\key.pem.*.bak" | Should -Be 'old'
+        Get-Content -LiteralPath "$target\cert\keep.pem" | Should -Be 'keep'
+        Get-Content -LiteralPath "$target\cert\[new].pem" | Should -Be 'new'
+    }
+
+    It 'leaves the source intact when a file blocks a directory' {
+        $target = Join-Path $TestDrive 'blocked'
+        $link = Join-Path $TestDrive 'original'
+        New-Item -Path $target, "$link\cert" -ItemType Directory -Force | Out-Null
+        Set-Content -LiteralPath "$target\cert" -Value 'existing'
+        Set-Content -LiteralPath "$link\cert\key.pem" -Value 'active'
+
+        { Set-FolderLink -JunctionDir $link -TargetDir $target } | Should -Throw '*conflict*'
+
+        Get-Content -LiteralPath "$target\cert" | Should -Be 'existing'
+        Get-Content -LiteralPath "$link\cert\key.pem" | Should -Be 'active'
+    }
+
     It 'removes a non-empty junction without prompting or deleting persisted data' {
         $target = Join-Path $TestDrive 'persist'
         $link = Join-Path $TestDrive 'appdata'

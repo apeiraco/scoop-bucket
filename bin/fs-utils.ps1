@@ -1,9 +1,43 @@
+Function Merge-FolderData {
+    param([string]$Source, [string]$Destination)
+
+    $ErrorActionPreference = 'Stop'
+    foreach ($item in Get-ChildItem -LiteralPath $Source -Force) {
+        $path = Join-Path $Destination $item.Name
+        $existing = Get-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue
+        if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+            ($existing -and ($existing.Attributes -band [IO.FileAttributes]::ReparsePoint))) {
+            throw "Cannot migrate a nested link: $path"
+        }
+        if ($existing -and ($item.PSIsContainer -ne $existing.PSIsContainer)) {
+            throw "File and directory conflict: $path"
+        }
+        if ($item.PSIsContainer) {
+            if (!$existing) {
+                New-Item -Path $path -ItemType Directory | Out-Null
+            }
+            Merge-FolderData -Source $item.FullName -Destination $path
+        } else {
+            if ($existing) {
+                # Keep the active profile at its original relative path and preserve the previous copy.
+                $backup = "$path.$([guid]::NewGuid()).bak"
+                Move-Item -LiteralPath $path -Destination $backup
+                Write-Warning "Previous persisted file saved as '$backup'."
+            }
+            Move-Item -LiteralPath $item.FullName -Destination $path
+        }
+    }
+    # Fail if anything was left behind or created during migration.
+    [IO.Directory]::Delete($Source)
+}
+
 Function Set-FolderLink {
     param(
         [string]$TargetDir,
         [string]$JunctionDir,
         [bool]$Verbose = $false
     )
+    $ErrorActionPreference = 'Stop'
     if ($Verbose) {
         Write-Host "[Portable Mode] Prepare link '$JunctionDir' -> '$TargetDir'."
     }
@@ -13,11 +47,11 @@ Function Set-FolderLink {
             Write-Host "[Portable Mode] Created persist directory '$TargetDir'."
         }
     }
-    $linkType = (Get-Item -Path $JunctionDir -ErrorAction SilentlyContinue).LinkType
-    if (Test-Path $JunctionDir) {
+    $linkType = (Get-Item -LiteralPath $JunctionDir -Force -ErrorAction SilentlyContinue).LinkType
+    if (Test-Path -LiteralPath $JunctionDir) {
         if ($linkType -eq 'Junction' -or $linkType -eq 'SymbolicLink') {
             # if target equals to $TargetDir, skip to remove
-            if ((Get-Item -Path $JunctionDir).Target -eq $TargetDir) {
+            if ((Get-Item -LiteralPath $JunctionDir -Force).Target -eq $TargetDir) {
                 if ($Verbose) {
                     Write-Host "[Portable Mode] Skip '$JunctionDir' (already linked)."
                 }
@@ -32,8 +66,7 @@ Function Set-FolderLink {
             if ($Verbose) {
                 Write-Host "[Portable Mode] Move user data '$JunctionDir' -> '$TargetDir'."
             }
-            Get-ChildItem -Path $JunctionDir -Force | Move-Item -Destination $TargetDir -Force
-            Remove-Item -Path $JunctionDir -Force -Recurse
+            Merge-FolderData -Source $JunctionDir -Destination $TargetDir
         }
     }
     $ParentDir = Split-Path $JunctionDir -Parent

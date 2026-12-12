@@ -1,8 +1,7 @@
 BeforeAll {
     $manifest = Get-Content "$PSScriptRoot\..\bucket\moonlight-web.json" -Raw | ConvertFrom-Json
     $uninstallScript = [scriptblock]::Create($manifest.uninstaller.script -join "`n")
-    # Persistence is exercised by the shared helper; these cases isolate native installation failures.
-    $installScript = [scriptblock]::Create(($manifest.installer.script | Select-Object -Skip 3) -join "`n")
+    $installScript = [scriptblock]::Create($manifest.installer.script -join "`n")
 
     function Invoke-ExternalCommand {
         param([string]$FilePath, [string[]]$ArgumentList, [switch]$RunAs, [hashtable]$ContinueExitCodes)
@@ -43,9 +42,13 @@ Describe 'MoonlightWeb native installation lifecycle' {
         $dir = Join-Path $TestDrive 'failed-install'
         New-Item -Path $dir -ItemType Directory -Force | Out-Null
         $originalDomain = $env:USERDOMAIN
+        $bucketsdir = $TestDrive
+        $bucket = 'stub'
+        New-Item -Path "$TestDrive\stub\bin" -ItemType Directory -Force | Out-Null
+        Set-Content -LiteralPath "$TestDrive\stub\bin\persist-utils.ps1" -Value "function Set-PersistLinks { throw 'Premature migration' }"
         Mock Invoke-ExternalCommand { $false }
 
-        { & $installScript } | Should -Throw '*native installation failed*'
+        { & $installScript } | Should -Throw '*elevation prompt*'
 
         Test-Path -LiteralPath "$dir\native" | Should -BeFalse
         $env:USERDOMAIN | Should -Be $originalDomain
