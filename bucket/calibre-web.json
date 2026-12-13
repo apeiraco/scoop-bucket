@@ -1,13 +1,13 @@
 {
-    "version": "0.6.26",
+    "version": "0.6.28",
     "license": {
         "identifier": "GPL-3.0-only",
         "url": "https://github.com/janeczku/calibre-web/blob/master/LICENSE"
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/janeczku/calibre-web/releases/download/0.6.26/Calibre-Web-Setup_V0626_2.exe",
-            "hash": "779bc5cb4dfbb8e5f15fb75b199603b250cd16651c6de82d2e5731c830d53e34"
+            "url": "https://github.com/janeczku/calibre-web/releases/download/0.6.28/Calibre-Web-Setup_V0628_2.exe",
+            "hash": "83a4e46f44a12ed7350fa2ea2c6ec872113d48a544acb214acf436ee7a12d4c7"
         }
     },
     "homepage": "https://github.com/janeczku/calibre-web",
