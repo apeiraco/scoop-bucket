@@ -1,5 +1,5 @@
 {
-    "version": "1.6.0",
+    "version": "1.6.1",
     "description": "Universal AI IDE account manager with multi-account switching and quota monitoring.",
     "homepage": "https://github.com/jlcodes99/cockpit-tools",
     "license": {
@@ -7,8 +7,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/jlcodes99/cockpit-tools/releases/download/v1.6.0/Cockpit.Tools_1.6.0_x64-setup.exe#/dl.7z",
-            "hash": "ed76ab8326e5f8f6dbd0a16585ee8ad62a47f0bc60a3813cd4f946203a2f3574"
+            "url": "https://github.com/jlcodes99/cockpit-tools/releases/download/v1.6.1/Cockpit.Tools_1.6.1_x64-setup.exe#/dl.7z",
+            "hash": "7bf2b9ae7b6127188dcf93f64ebf1a84d273ecacf86b2f2ff2a9f3e9081a74cc"
         }
     },
     "bin": "cockpit-tools.exe",
