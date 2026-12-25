@@ -54,15 +54,16 @@ Curating practical tools that mainstream buckets overlook — developer utilitie
 | **[HikariFieldClient](https://store.hikarifield.co.jp/client)**            | Download and play games you own on the HIKARI FIELD store                         |
 | **[Game-Cheats-Manager](https://github.com/dyang886/Game-Cheats-Manager)** | Download and manage game trainers with ease                                       |
 | **[Game-Save-Manager](https://github.com/dyang886/Game-Save-Manager)**     | Easily backup and restore your game saves anytime                                 |
+| **[Impulse](https://github.com/tweak-for-me/impulse)**                     | Standalone Windows client for Wand trainers and Cheat Engine tables               |
 | **[JHenTai](https://github.com/jiangtian616/JHenTai)**                     | Cross-platform manga reader for E-Hentai & ExHentai                               |
 | **[LinguaGacha](https://github.com/neavo/LinguaGacha)**                    | An AI-powered next-generation translator for novels, games, and subtitles         |
 | **[LunaTranslator](https://github.com/HIllya51/LunaTranslator)**           | A Visual Novel translation tool, with HOOK / OCR / clipboard support              |
 | **[moonlight-web](https://github.com/linckosz/moonlight-web)**              | Stream your gaming PC to any device with a browser                               |
 | **[MTool](https://mtool.app/)**                                            | A game translation and modding tool with free and paid tiers                      |
 | **[Watt-Toolkit](https://github.com/BeyondDimension/SteamTools)**          | Open-source Steam multifunctional toolbox (Steam++)                               |
-| **[Wand-Enhancer](https://github.com/k1tbyte/Wand-Enhancer)**              | Local Wand client interoperability tool, built from source during installation    |
+| **[Wand-Enhancer](https://github.com/k1tbyte/Wand-Enhancer)**              | Discontinued. Required source files were removed upstream.                        |
 
-**Build warning:** Wand Enhancer intentionally publishes no prebuilt executable. Installation builds the tagged source locally, uses mise from PATH (Scoop, WinGet, or a standalone binary) to provision Node.js, pnpm, and CMake, and requires Visual Studio C++ build tools, MSBuild, and the .NET Framework 4.8 targeting pack.
+Install Impulse separately with `scoop install apeiraco/Impulse`. It does not replace existing Wand Enhancer installations.
 
 **MoonlightWeb / WSL:** Mirrored networking can reserve a port pool overlapping TCP `48001` and UDP `48550–48573`, causing signaling failure even after the virtual display activates successfully. Check `wsl --exec cat /proc/sys/net/ipv4/ip_local_port_range`. To keep mirrored mode, stop WSL (including its containers), hold MoonlightWeb's required ports with Windows sockets while WSL starts, then release them after it selects a non-overlapping pool. Run this port guard before WSL/Rancher at login. Changing Linux `sysctl` alone does not move Windows reservations. See [Microsoft's explanation](https://github.com/microsoft/WSL/issues/12228).
 
