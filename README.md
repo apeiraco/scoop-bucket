@@ -63,6 +63,8 @@ Curating practical tools that mainstream buckets overlook — developer utilitie
 | **[Watt-Toolkit](https://github.com/BeyondDimension/SteamTools)**          | Open-source Steam multifunctional toolbox (Steam++)                               |
 | **[Wand-Enhancer](https://github.com/k1tbyte/Wand-Enhancer)**              | Discontinued. Required source files were removed upstream.                        |
 
+**Cheat Engine** — Install with `scoop install apeiraco/cheat-engine` to select this bucket. Setup uses Windows Sandbox (`wsb.exe`) first, then Sandboxie Plus if available. To install the fallback, run `winget install --id Sandboxie.Plus -e --source winget --silent --disable-interactivity`. Over SSH, Sandboxie needs an active console or RDP session for the same account. Cheat Engine may save settings in the Windows registry.
+
 Install Impulse separately with `scoop install apeiraco/Impulse`. It does not replace existing Wand Enhancer installations.
 
 **MoonlightWeb / WSL:** Mirrored networking can reserve a port pool overlapping TCP `48001` and UDP `48550–48573`, causing signaling failure even after the virtual display activates successfully. Check `wsl --exec cat /proc/sys/net/ipv4/ip_local_port_range`. To keep mirrored mode, stop WSL (including its containers), hold MoonlightWeb's required ports with Windows sockets while WSL starts, then release them after it selects a non-overlapping pool. Run this port guard before WSL/Rancher at login. Changing Linux `sysctl` alone does not move Windows reservations. See [Microsoft's explanation](https://github.com/microsoft/WSL/issues/12228).
@@ -119,10 +121,10 @@ scoop bucket list
 
 ```powershell
 # Install without prefix (recommended)
-scoop install cheat-engine
+scoop install Impulse
 
 # Install with prefix (use only when there's a name conflict)
-scoop install apeiraco/cheat-engine
+scoop install apeiraco/Impulse
 ```
 
 ### Update apps

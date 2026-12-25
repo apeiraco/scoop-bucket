@@ -1,5 +1,5 @@
 {
-    "version": "7.7",
+    "version": "7.7.0",
     "description": "Tool for modifying/debugging single player games and applications.",
     "homepage": "https://cheatengine.org/index.php",
     "license": {
@@ -8,55 +8,88 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://d5iv42o50fxks.cloudfront.net/NBjpDPT/c3zv.exe",
-            "hash": "632a083213170e9cebde005c3fb473d16d1f4d51df0e3fe1e56b1da51704339e",
+            "url": "https://d1dj9aohuk02ls.cloudfront.net/f/CheatEngine/2129/CheatEngine77.exe#/setup.exe",
+            "hash": "cf0f4b6002555677984233c95856683959be83a5def3dc12175a8296eb22676b",
             "shortcuts": [
                 [
-                    "Cheat Engine.exe",
+                    "app\\Cheat Engine.exe",
                     "Cheat Engine"
                 ],
                 [
-                    "windowsrepair.exe",
+                    "app\\windowsrepair.exe",
                     "Cheat Engine Windows Repair"
                 ],
                 [
-                    "tutorial-x86_64.exe",
+                    "app\\tutorial-x86_64.exe",
                     "Cheat Engine Tutorial"
                 ]
             ]
         },
         "32bit": {
-            "url": "https://d5iv42o50fxks.cloudfront.net/NBjpDPT/c3zv.exe",
-            "hash": "632a083213170e9cebde005c3fb473d16d1f4d51df0e3fe1e56b1da51704339e",
+            "url": "https://d1dj9aohuk02ls.cloudfront.net/f/CheatEngine/2129/CheatEngine77.exe#/setup.exe",
+            "hash": "cf0f4b6002555677984233c95856683959be83a5def3dc12175a8296eb22676b",
             "shortcuts": [
                 [
-                    "Cheat Engine.exe",
+                    "app\\Cheat Engine.exe",
                     "Cheat Engine"
                 ],
                 [
-                    "windowsrepair.exe",
+                    "app\\windowsrepair.exe",
                     "Cheat Engine Windows Repair"
                 ],
                 [
-                    "tutorial-i386.exe",
-                    "Cheat Engine Tutorial"
+                    "app\\gtutorial-i386.exe",
+                    "Cheat Engine Game Tutorial"
                 ]
             ]
         }
     },
-    "innosetup": true,
+    "installer": {
+        "script": [
+            "$helperBucket = if ($bucket) { $bucket } else { 'apeiraco' }",
+            ". \"$bucketsdir\\$helperBucket\\bin\\isolated-install-utils.ps1\"",
+            "$guest = @(",
+            "    '@echo off'",
+            "    'set \"seed=%RANDOM%%RANDOM%\"'",
+            "    '\"%~dp0setup.exe\" /VERYSILENT /ZBDIST /SUPPRESSMSGBOXES /NORESTART /NOICONS /DIR=C:\\ScoopCE%seed%'",
+            "    'if errorlevel 1 exit /b 1'",
+            "    'set \"app=C:\\ScoopCE%seed%\"'",
+            "    'if not exist \"C:\\ScoopCE%seed%\\Cheat Engine.exe\" for /d %%D in (\"%ProgramFiles%\\Cheat Engine*\") do if exist \"%%D\\Cheat Engine.exe\" set \"app=%%D\"'",
+            "    'robocopy \"%app%\" C:\\out\\app /E /XJ /R:0 /W:0 /XF unins*.exe unins*.dat unins*.msg >nul'",
+            "    'if errorlevel 8 exit /b 1'",
+            "    'echo done>C:\\out\\complete'",
+            ") -join \"`r`n\"",
+            "$required = @('Cheat Engine.exe', 'cheatengine-x86_64.exe', 'cheatengine-i386.exe', 'windowsrepair.exe', 'Tutorial-x86_64.exe', 'gtutorial-i386.exe')",
+            "try {",
+            "    Expand-IsolatedInstaller -Installer \"$dir\\setup.exe\" -Publisher 'Cheat Engine EZ' -GuestScript $guest -RequiredFiles $required -Destination \"$dir\\app\"",
+            "} catch {",
+            "    Write-Warning 'Alternatives: https://github.com/JourneyOver/scoop-buckets or the official installer at https://www.cheatengine.org/downloads.php'",
+            "    throw",
+            "}",
+            "Remove-Item -LiteralPath \"$dir\\setup.exe\""
+        ]
+    },
+    "notes": [
+        "Installation and updates require Windows Sandbox (wsb.exe) or Sandboxie Plus. Install the optional fallback with winget install --id Sandboxie.Plus -e --source winget --silent --disable-interactivity",
+        "Over SSH, Sandboxie requires an active console or RDP session for the same user. Scoop runs a temporary task in that session and removes it after extraction.",
+        "Setup runs inside Windows Sandbox or a temporary Sandboxie box. Cheat Engine runs on the host and may store settings in the user registry."
+    ],
     "checkver": {
-        "url": "https://www.cheatengine.org/downloads.php",
-        "regex": "<a class=\"download_link\" href=\"https://[^\"/]+\\.cloudfront\\.net/(?<path>[^/]+)/(?<file>[^\"/]+\\.exe)\"[\\s\\S]*?>[\\s\\S]*?Download Cheat Engine\\s*(?<version>[\\d.]+)</a>"
+        "url": "https://community.chocolatey.org/packages/cheatengine",
+        "regex": "(?is)<meta property=\"og:title\" content=\"Cheat Engine (?<version>\\d+(?:\\.\\d+)+)\">.*?-Url\\s+(?:&#39;|')(?<installer>https://[a-z0-9-]+\\.cloudfront\\.net/f/CheatEngine/\\d+/CheatEngine\\d+\\.exe)(?:&#39;|')"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://d5iv42o50fxks.cloudfront.net/$matchPath/$matchFile"
+                "url": "$matchInstaller#/setup.exe"
             },
             "32bit": {
-                "url": "https://d5iv42o50fxks.cloudfront.net/$matchPath/$matchFile"
+                "url": "$matchInstaller#/setup.exe"
             }
+        },
+        "hash": {
+            "url": "https://community.chocolatey.org/packages/cheatengine/$version",
+            "regex": "(?i)-Url\\s+(?:&#39;|')$url(?:&#39;|')[^\\r\\n]*\\s+-Checksum\\s+(?:&#39;|')$sha256"
         }
     }
 }

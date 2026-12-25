@@ -61,6 +61,8 @@
 | **[Watt-Toolkit](https://github.com/BeyondDimension/SteamTools)**          | Steam++ 开源多功能工具箱                                             |
 | **[Wand-Enhancer](https://github.com/k1tbyte/Wand-Enhancer)**              | Discontinued. Required source files were removed upstream.                        |
 
+**Cheat Engine** — Install with `scoop install apeiraco/cheat-engine` to select this bucket. Setup uses Windows Sandbox (`wsb.exe`) first, then Sandboxie Plus if available. To install the fallback, run `winget install --id Sandboxie.Plus -e --source winget --silent --disable-interactivity`. Over SSH, Sandboxie needs an active console or RDP session for the same account. Cheat Engine may save settings in the Windows registry.
+
 Install Impulse separately with `scoop install apeiraco/Impulse`. It does not replace existing Wand Enhancer installations.
 
 **MoonlightWeb / WSL：** 镜像网络模式会预留一段可能与 TCP `48001` 和 UDP `48550–48573` 重叠的端口池，即便虚拟显示器已成功激活，信令仍会失败。可用 `wsl --exec cat /proc/sys/net/ipv4/ip_local_port_range` 检查。若要保留镜像模式，请先停止 WSL（含其容器），在 WSL 启动期间用 Windows 套接字占用 MoonlightWeb 所需端口，待其选中一段不重叠的端口池后再释放。请在登录时、启动 WSL/Rancher 之前运行这段端口预占。仅修改 Linux 的 `sysctl` 不会改变 Windows 侧的端口预留。参见 [微软的说明](https://github.com/microsoft/WSL/issues/12228)。
@@ -117,10 +119,10 @@ scoop bucket list
 
 ```powershell
 # 不带前缀安装（推荐）
-scoop install cheat-engine
+scoop install Impulse
 
 # 带前缀安装（仅在名称冲突时使用）
-scoop install apeiraco/cheat-engine
+scoop install apeiraco/Impulse
 ```
 
 ### 更新软件

@@ -25,3 +25,33 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SKIP_UPDATED: 1
+
+  audit_hashes:
+    name: Verify GitHub release hashes
+    needs: excavate
+    if: github.ref == 'refs/heads/master'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      # Excavator may have pushed new versions since this workflow started.
+      - uses: actions/checkout@v6
+        with:
+          ref: master
+          sparse-checkout: |
+            bucket
+            bin
+      - name: Reconcile release asset digests
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ./bin/check-github-hashes.ps1 -Update
+          git add -u -- bucket
+          if ($LASTEXITCODE -ne 0) { throw 'Failed to stage hash updates.' }
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          if ($LASTEXITCODE -ne 1) { throw 'Failed to inspect staged changes.' }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'fix: sync GitHub release asset hashes' && git push origin HEAD:master
