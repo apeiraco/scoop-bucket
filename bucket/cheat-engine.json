@@ -12,15 +12,15 @@
             "hash": "cf0f4b6002555677984233c95856683959be83a5def3dc12175a8296eb22676b",
             "shortcuts": [
                 [
-                    "app\\Cheat Engine.exe",
+                    "Cheat Engine.exe",
                     "Cheat Engine"
                 ],
                 [
-                    "app\\windowsrepair.exe",
+                    "windowsrepair.exe",
                     "Cheat Engine Windows Repair"
                 ],
                 [
-                    "app\\tutorial-x86_64.exe",
+                    "tutorial-x86_64.exe",
                     "Cheat Engine Tutorial"
                 ]
             ]
@@ -30,15 +30,15 @@
             "hash": "cf0f4b6002555677984233c95856683959be83a5def3dc12175a8296eb22676b",
             "shortcuts": [
                 [
-                    "app\\Cheat Engine.exe",
+                    "Cheat Engine.exe",
                     "Cheat Engine"
                 ],
                 [
-                    "app\\windowsrepair.exe",
+                    "windowsrepair.exe",
                     "Cheat Engine Windows Repair"
                 ],
                 [
-                    "app\\gtutorial-i386.exe",
+                    "gtutorial-i386.exe",
                     "Cheat Engine Game Tutorial"
                 ]
             ]
@@ -66,6 +66,8 @@
             "    Write-Warning 'Alternatives: https://github.com/JourneyOver/scoop-buckets or the official installer at https://www.cheatengine.org/downloads.php'",
             "    throw",
             "}",
+            "Get-ChildItem -LiteralPath \"$dir\\app\" -Force | ForEach-Object { Move-Item -LiteralPath $_.FullName -Destination $dir -ErrorAction Stop }",
+            "[IO.Directory]::Delete(\"$dir\\app\")",
             "Remove-Item -LiteralPath \"$dir\\setup.exe\""
         ]
     },
@@ -76,15 +78,15 @@
     ],
     "checkver": {
         "url": "https://community.chocolatey.org/packages/cheatengine",
-        "regex": "(?is)<meta property=\"og:title\" content=\"Cheat Engine (?<version>\\d+(?:\\.\\d+)+)\">.*?-Url\\s+(?:&#39;|')(?<installer>https://[a-z0-9-]+\\.cloudfront\\.net/f/CheatEngine/\\d+/CheatEngine\\d+\\.exe)(?:&#39;|')"
+        "regex": "(?is)<meta property=\"og:title\" content=\"Cheat Engine (?<version>\\d+(?:\\.\\d+)+)\">.*?-Url\\s+(?:&#39;|')https://d1dj9aohuk02ls\\.cloudfront\\.net/f/CheatEngine/(?<installer>\\d+/CheatEngine\\d+\\.exe)(?:&#39;|')"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "$matchInstaller#/setup.exe"
+                "url": "https://d1dj9aohuk02ls.cloudfront.net/f/CheatEngine/$matchInstaller#/setup.exe"
             },
             "32bit": {
-                "url": "$matchInstaller#/setup.exe"
+                "url": "https://d1dj9aohuk02ls.cloudfront.net/f/CheatEngine/$matchInstaller#/setup.exe"
             }
         },
         "hash": {
